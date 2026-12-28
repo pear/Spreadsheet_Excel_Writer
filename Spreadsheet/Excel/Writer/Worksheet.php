@@ -1707,6 +1707,10 @@ class Spreadsheet_Excel_Writer_Worksheet extends Spreadsheet_Excel_Writer_BIFFwr
     */
     public function writeStringBIFF8($row, $col, $str, $format = null)
     {
+        if ($str === null) {
+            $str = '';
+        }
+
         // If the string is Unicode and contains any "surrogate pairs" then using mb_strlen($str, 'UTF-16LE')
         // as the string length will cause a "found unreadable content" error when opening the worksheet in Excel
         // (apparently the length is expected to be the number of 16-bit code points, not the number of characters).
