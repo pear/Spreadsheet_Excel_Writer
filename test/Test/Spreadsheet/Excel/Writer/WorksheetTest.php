@@ -34,6 +34,18 @@ class WorksheetTest extends \LegacyPHPUnit\TestCase
         parent::doTearDown();
     }
 
+    public function testWriteStringBIFF8TreatsNullAsEmptyString()
+    {
+        $this->workbook->setVersion(8);
+        $sheet = $this->workbook->addWorksheet('Test');
+        $sheet->setInputEncoding('UTF-8');
+
+        $this->assertSame(0, $sheet->writeString(0, 0, ''));
+        $this->assertSame(0, $sheet->writeString(1, 0, null));
+        $this->assertSame(2, $sheet->_str_total);
+        $this->assertSame(1, $sheet->_str_unique);
+    }
+
     /**
      * Test that _substituteCellref handles regex with dollar signs correctly
      */
